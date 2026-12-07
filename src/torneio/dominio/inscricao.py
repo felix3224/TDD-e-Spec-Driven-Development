@@ -14,4 +14,6 @@ class Inscricao:
         jogador: Jogador,
         torneio: Torneio,
     ) -> None:
-        raise NotImplementedError
+        self.id = id
+        self.jogador = jogador
+        self.torneio = torneio
