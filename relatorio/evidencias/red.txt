@@ -1,0 +1,1472 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Wytalo\Desktop\Faculdade\5 semestre\ES\torneio\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Wytalo\Desktop\Faculdade\5 semestre\ES\torneio
+configfile: pyproject.toml
+collecting ... collected 42 items
+
+tests/dominio/test_inscricao.py::test_cria_inscricao_com_id_e_referencias ERROR [  2%]
+tests/dominio/test_jogador.py::test_jogador_guarda_dados_obrigatorios ERROR [  4%]
+tests/dominio/test_jogador.py::test_aceita_rating_fide_valido[0] FAILED  [  7%]
+tests/dominio/test_jogador.py::test_aceita_rating_fide_valido[None] FAILED [  9%]
+tests/dominio/test_jogador.py::test_aceita_rating_fide_valido[1850] FAILED [ 11%]
+tests/dominio/test_jogador.py::test_rejeita_rating_fide_negativo FAILED  [ 14%]
+tests/dominio/test_jogador.py::test_rejeita_nome_vazio_ou_so_com_espacos[] FAILED [ 16%]
+tests/dominio/test_jogador.py::test_rejeita_nome_vazio_ou_so_com_espacos[   ] FAILED [ 19%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento0-referencia0-29] FAILED [ 21%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento1-referencia1-28] FAILED [ 23%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento2-referencia2-26] FAILED [ 26%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento3-referencia3-27] FAILED [ 28%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento4-referencia4-27] FAILED [ 30%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento5-referencia5-28] FAILED [ 33%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento6-referencia6-0] FAILED [ 35%]
+tests/dominio/test_jogador.py::test_idade_em_referencia_anterior_ao_nascimento_gera_value_error FAILED [ 38%]
+tests/dominio/test_partida.py::test_cria_partida_com_jogadores_distintos_inscritos ERROR [ 40%]
+tests/dominio/test_partida.py::test_rejeita_mesmo_jogador_nas_duas_cores ERROR [ 42%]
+tests/dominio/test_partida.py::test_rejeita_brancas_nao_inscritas ERROR  [ 45%]
+tests/dominio/test_partida.py::test_rejeita_pretas_nao_inscritas ERROR   [ 47%]
+tests/dominio/test_partida.py::test_aceita_cada_resultado[Resultado.BRANCAS] ERROR [ 50%]
+tests/dominio/test_partida.py::test_aceita_cada_resultado[Resultado.PRETAS] ERROR [ 52%]
+tests/dominio/test_partida.py::test_aceita_cada_resultado[Resultado.EMPATE] ERROR [ 54%]
+tests/dominio/test_partida.py::test_aceita_lista_de_movimentos_vazia ERROR [ 57%]
+tests/dominio/test_partida.py::test_rejeita_movimento_vazio ERROR        [ 59%]
+tests/dominio/test_partida.py::test_aceita_relogios_ambos_none ERROR     [ 61%]
+tests/dominio/test_partida.py::test_aceita_relogios_com_valores_inteiros ERROR [ 64%]
+tests/dominio/test_partida.py::test_aceita_zero_segundos_nos_dois_relogios ERROR [ 66%]
+tests/dominio/test_partida.py::test_rejeita_relogios_com_apenas_um_valor_ausente[None-1] ERROR [ 69%]
+tests/dominio/test_partida.py::test_rejeita_relogios_com_apenas_um_valor_ausente[1-None] ERROR [ 71%]
+tests/dominio/test_partida.py::test_rejeita_relogios_negativos[-1-0] ERROR [ 73%]
+tests/dominio/test_partida.py::test_rejeita_relogios_negativos[0--1] ERROR [ 76%]
+tests/dominio/test_partida.py::test_rejeita_relogios_negativos[-1--1] ERROR [ 78%]
+tests/dominio/test_torneio.py::test_aceita_torneio_com_periodo_valido ERROR [ 80%]
+tests/dominio/test_torneio.py::test_aceita_datas_iguais FAILED           [ 83%]
+tests/dominio/test_torneio.py::test_rejeita_data_fim_anterior_a_data_inicio FAILED [ 85%]
+tests/dominio/test_torneio.py::test_rejeita_nome_vazio_ou_so_com_espacos[] FAILED [ 88%]
+tests/dominio/test_torneio.py::test_rejeita_nome_vazio_ou_so_com_espacos[   ] FAILED [ 90%]
+tests/dominio/test_torneio.py::test_esta_inscrito_retorna_verdadeiro_para_jogador_inscrito ERROR [ 92%]
+tests/dominio/test_torneio.py::test_esta_inscrito_retorna_falso_para_jogador_nao_inscrito ERROR [ 95%]
+tests/dominio/test_torneio.py::test_inscrever_rejeita_jogador_duplicado ERROR [ 97%]
+tests/dominio/test_torneio.py::test_inscrever_rejeita_inscricao_de_outro_torneio ERROR [100%]
+
+=================================== ERRORS ====================================
+_________ ERROR at setup of test_cria_inscricao_com_id_e_referencias __________
+
+    @pytest.fixture
+    def jogador() -> Jogador:
+>       return Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=date(1998, 5, 17),
+            rating_fide=1850,
+        )
+
+tests\dominio\test_inscricao.py:12: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47AACF0>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(1998, 5, 17)
+rating_fide = 1850
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+__________ ERROR at setup of test_jogador_guarda_dados_obrigatorios ___________
+
+    @pytest.fixture
+    def jogador_valido() -> Jogador:
+>       return Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=date(1998, 5, 17),
+            rating_fide=1850,
+        )
+
+tests\dominio\test_jogador.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47D8D40>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(1998, 5, 17)
+rating_fide = 1850
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+____ ERROR at setup of test_cria_partida_com_jogadores_distintos_inscritos ____
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D48385C0>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_________ ERROR at setup of test_rejeita_mesmo_jogador_nas_duas_cores _________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D483A420>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+____________ ERROR at setup of test_rejeita_brancas_nao_inscritas _____________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D483AB70>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_____________ ERROR at setup of test_rejeita_pretas_nao_inscritas _____________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D483BB30>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_______ ERROR at setup of test_aceita_cada_resultado[Resultado.BRANCAS] _______
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D4874650>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_______ ERROR at setup of test_aceita_cada_resultado[Resultado.PRETAS] ________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D4875160>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_______ ERROR at setup of test_aceita_cada_resultado[Resultado.EMPATE] ________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D483B740>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+___________ ERROR at setup of test_aceita_lista_de_movimentos_vazia ___________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D483A600>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_______________ ERROR at setup of test_rejeita_movimento_vazio ________________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D48397C0>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+______________ ERROR at setup of test_aceita_relogios_ambos_none ______________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D47D8560>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_________ ERROR at setup of test_aceita_relogios_com_valores_inteiros _________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D47D9610>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+________ ERROR at setup of test_aceita_zero_segundos_nos_dois_relogios ________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D4877BC0>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_ ERROR at setup of test_rejeita_relogios_com_apenas_um_valor_ausente[None-1] _
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D4874980>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_ ERROR at setup of test_rejeita_relogios_com_apenas_um_valor_ausente[1-None] _
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D48765A0>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+___________ ERROR at setup of test_rejeita_relogios_negativos[-1-0] ___________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D48772C0>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+___________ ERROR at setup of test_rejeita_relogios_negativos[0--1] ___________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D48B0590>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+__________ ERROR at setup of test_rejeita_relogios_negativos[-1--1] ___________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_partida.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D48B0A70>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+__________ ERROR at setup of test_aceita_torneio_com_periodo_valido ___________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_torneio.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D48B1100>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_ ERROR at setup of test_esta_inscrito_retorna_verdadeiro_para_jogador_inscrito _
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_torneio.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D47DA7B0>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_ ERROR at setup of test_esta_inscrito_retorna_falso_para_jogador_nao_inscrito _
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_torneio.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D47AB950>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_________ ERROR at setup of test_inscrever_rejeita_jogador_duplicado __________
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_torneio.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D4839820>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_____ ERROR at setup of test_inscrever_rejeita_inscricao_de_outro_torneio _____
+
+    @pytest.fixture
+    def torneio() -> Torneio:
+>       return Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 12),
+        )
+
+tests\dominio\test_torneio.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D4838590>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+================================== FAILURES ===================================
+______________________ test_aceita_rating_fide_valido[0] ______________________
+
+rating_fide = 0
+
+    @pytest.mark.parametrize("rating_fide", [0, None, 1850])
+    def test_aceita_rating_fide_valido(rating_fide: int | None) -> None:
+        """R-J02: rating não negativo ou ausente é válido."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=date(1998, 5, 17),
+            rating_fide=rating_fide,
+        )
+
+tests\dominio\test_jogador.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47AA720>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(1998, 5, 17)
+rating_fide = 0
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+____________________ test_aceita_rating_fide_valido[None] _____________________
+
+rating_fide = None
+
+    @pytest.mark.parametrize("rating_fide", [0, None, 1850])
+    def test_aceita_rating_fide_valido(rating_fide: int | None) -> None:
+        """R-J02: rating não negativo ou ausente é válido."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=date(1998, 5, 17),
+            rating_fide=rating_fide,
+        )
+
+tests\dominio\test_jogador.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47D8140>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(1998, 5, 17)
+rating_fide = None
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+____________________ test_aceita_rating_fide_valido[1850] _____________________
+
+rating_fide = 1850
+
+    @pytest.mark.parametrize("rating_fide", [0, None, 1850])
+    def test_aceita_rating_fide_valido(rating_fide: int | None) -> None:
+        """R-J02: rating não negativo ou ausente é válido."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=date(1998, 5, 17),
+            rating_fide=rating_fide,
+        )
+
+tests\dominio\test_jogador.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47D9BE0>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(1998, 5, 17)
+rating_fide = 1850
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+______________________ test_rejeita_rating_fide_negativo ______________________
+
+    def test_rejeita_rating_fide_negativo() -> None:
+        """R-J02: rating negativo é inválido."""
+        with pytest.raises(ValueError):
+>           Jogador(
+                id=1,
+                nome="Ana Costa",
+                data_nascimento=date(1998, 5, 17),
+                rating_fide=-1,
+            )
+
+tests\dominio\test_jogador.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47DA2D0>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(1998, 5, 17)
+rating_fide = -1
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+_________________ test_rejeita_nome_vazio_ou_so_com_espacos[] _________________
+
+nome = ''
+
+    @pytest.mark.parametrize("nome", ["", "   "])
+    def test_rejeita_nome_vazio_ou_so_com_espacos(nome: str) -> None:
+        """R-N01: nome vazio ou composto apenas por espaços é inválido."""
+        with pytest.raises(ValueError):
+>           Jogador(
+                id=1,
+                nome=nome,
+                data_nascimento=date(1998, 5, 17),
+                rating_fide=1850,
+            )
+
+tests\dominio\test_jogador.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47DACC0>, id = 1
+nome = '', data_nascimento = datetime.date(1998, 5, 17), rating_fide = 1850
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+_______________ test_rejeita_nome_vazio_ou_so_com_espacos[   ] ________________
+
+nome = '   '
+
+    @pytest.mark.parametrize("nome", ["", "   "])
+    def test_rejeita_nome_vazio_ou_so_com_espacos(nome: str) -> None:
+        """R-N01: nome vazio ou composto apenas por espaços é inválido."""
+        with pytest.raises(ValueError):
+>           Jogador(
+                id=1,
+                nome=nome,
+                data_nascimento=date(1998, 5, 17),
+                rating_fide=1850,
+            )
+
+tests\dominio\test_jogador.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47DB7A0>, id = 1
+nome = '   ', data_nascimento = datetime.date(1998, 5, 17), rating_fide = 1850
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+________ test_idade_em_casos_de_fronteira[nascimento0-referencia0-29] _________
+
+nascimento = datetime.date(1998, 5, 17), referencia = datetime.date(2027, 5, 17)
+idade_esperada = 29
+
+    @pytest.mark.parametrize(
+        ("nascimento", "referencia", "idade_esperada"),
+        [
+            (date(1998, 5, 17), date(2027, 5, 17), 29),
+            (date(1998, 5, 17), date(2027, 5, 16), 28),
+            (date(2000, 2, 29), date(2027, 2, 28), 26),
+            (date(2000, 2, 29), date(2028, 2, 28), 27),
+            (date(2000, 2, 29), date(2027, 3, 1), 27),
+            (date(2000, 2, 29), date(2028, 2, 29), 28),
+            (date(1998, 5, 17), date(1998, 5, 17), 0),
+        ],
+    )
+    def test_idade_em_casos_de_fronteira(
+        nascimento: date,
+        referencia: date,
+        idade_esperada: int,
+    ) -> None:
+        """R-J03, R-J04 e R-J06: idade nos casos de fronteira da especificação."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=nascimento,
+            rating_fide=None,
+        )
+
+tests\dominio\test_jogador.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D4838050>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(1998, 5, 17)
+rating_fide = None
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+________ test_idade_em_casos_de_fronteira[nascimento1-referencia1-28] _________
+
+nascimento = datetime.date(1998, 5, 17), referencia = datetime.date(2027, 5, 16)
+idade_esperada = 28
+
+    @pytest.mark.parametrize(
+        ("nascimento", "referencia", "idade_esperada"),
+        [
+            (date(1998, 5, 17), date(2027, 5, 17), 29),
+            (date(1998, 5, 17), date(2027, 5, 16), 28),
+            (date(2000, 2, 29), date(2027, 2, 28), 26),
+            (date(2000, 2, 29), date(2028, 2, 28), 27),
+            (date(2000, 2, 29), date(2027, 3, 1), 27),
+            (date(2000, 2, 29), date(2028, 2, 29), 28),
+            (date(1998, 5, 17), date(1998, 5, 17), 0),
+        ],
+    )
+    def test_idade_em_casos_de_fronteira(
+        nascimento: date,
+        referencia: date,
+        idade_esperada: int,
+    ) -> None:
+        """R-J03, R-J04 e R-J06: idade nos casos de fronteira da especificação."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=nascimento,
+            rating_fide=None,
+        )
+
+tests\dominio\test_jogador.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D4838890>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(1998, 5, 17)
+rating_fide = None
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+________ test_idade_em_casos_de_fronteira[nascimento2-referencia2-26] _________
+
+nascimento = datetime.date(2000, 2, 29), referencia = datetime.date(2027, 2, 28)
+idade_esperada = 26
+
+    @pytest.mark.parametrize(
+        ("nascimento", "referencia", "idade_esperada"),
+        [
+            (date(1998, 5, 17), date(2027, 5, 17), 29),
+            (date(1998, 5, 17), date(2027, 5, 16), 28),
+            (date(2000, 2, 29), date(2027, 2, 28), 26),
+            (date(2000, 2, 29), date(2028, 2, 28), 27),
+            (date(2000, 2, 29), date(2027, 3, 1), 27),
+            (date(2000, 2, 29), date(2028, 2, 29), 28),
+            (date(1998, 5, 17), date(1998, 5, 17), 0),
+        ],
+    )
+    def test_idade_em_casos_de_fronteira(
+        nascimento: date,
+        referencia: date,
+        idade_esperada: int,
+    ) -> None:
+        """R-J03, R-J04 e R-J06: idade nos casos de fronteira da especificação."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=nascimento,
+            rating_fide=None,
+        )
+
+tests\dominio\test_jogador.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47DBA70>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(2000, 2, 29)
+rating_fide = None
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+________ test_idade_em_casos_de_fronteira[nascimento3-referencia3-27] _________
+
+nascimento = datetime.date(2000, 2, 29), referencia = datetime.date(2028, 2, 28)
+idade_esperada = 27
+
+    @pytest.mark.parametrize(
+        ("nascimento", "referencia", "idade_esperada"),
+        [
+            (date(1998, 5, 17), date(2027, 5, 17), 29),
+            (date(1998, 5, 17), date(2027, 5, 16), 28),
+            (date(2000, 2, 29), date(2027, 2, 28), 26),
+            (date(2000, 2, 29), date(2028, 2, 28), 27),
+            (date(2000, 2, 29), date(2027, 3, 1), 27),
+            (date(2000, 2, 29), date(2028, 2, 29), 28),
+            (date(1998, 5, 17), date(1998, 5, 17), 0),
+        ],
+    )
+    def test_idade_em_casos_de_fronteira(
+        nascimento: date,
+        referencia: date,
+        idade_esperada: int,
+    ) -> None:
+        """R-J03, R-J04 e R-J06: idade nos casos de fronteira da especificação."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=nascimento,
+            rating_fide=None,
+        )
+
+tests\dominio\test_jogador.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47DA450>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(2000, 2, 29)
+rating_fide = None
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+________ test_idade_em_casos_de_fronteira[nascimento4-referencia4-27] _________
+
+nascimento = datetime.date(2000, 2, 29), referencia = datetime.date(2027, 3, 1)
+idade_esperada = 27
+
+    @pytest.mark.parametrize(
+        ("nascimento", "referencia", "idade_esperada"),
+        [
+            (date(1998, 5, 17), date(2027, 5, 17), 29),
+            (date(1998, 5, 17), date(2027, 5, 16), 28),
+            (date(2000, 2, 29), date(2027, 2, 28), 26),
+            (date(2000, 2, 29), date(2028, 2, 28), 27),
+            (date(2000, 2, 29), date(2027, 3, 1), 27),
+            (date(2000, 2, 29), date(2028, 2, 29), 28),
+            (date(1998, 5, 17), date(1998, 5, 17), 0),
+        ],
+    )
+    def test_idade_em_casos_de_fronteira(
+        nascimento: date,
+        referencia: date,
+        idade_esperada: int,
+    ) -> None:
+        """R-J03, R-J04 e R-J06: idade nos casos de fronteira da especificação."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=nascimento,
+            rating_fide=None,
+        )
+
+tests\dominio\test_jogador.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47D9FD0>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(2000, 2, 29)
+rating_fide = None
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+________ test_idade_em_casos_de_fronteira[nascimento5-referencia5-28] _________
+
+nascimento = datetime.date(2000, 2, 29), referencia = datetime.date(2028, 2, 29)
+idade_esperada = 28
+
+    @pytest.mark.parametrize(
+        ("nascimento", "referencia", "idade_esperada"),
+        [
+            (date(1998, 5, 17), date(2027, 5, 17), 29),
+            (date(1998, 5, 17), date(2027, 5, 16), 28),
+            (date(2000, 2, 29), date(2027, 2, 28), 26),
+            (date(2000, 2, 29), date(2028, 2, 28), 27),
+            (date(2000, 2, 29), date(2027, 3, 1), 27),
+            (date(2000, 2, 29), date(2028, 2, 29), 28),
+            (date(1998, 5, 17), date(1998, 5, 17), 0),
+        ],
+    )
+    def test_idade_em_casos_de_fronteira(
+        nascimento: date,
+        referencia: date,
+        idade_esperada: int,
+    ) -> None:
+        """R-J03, R-J04 e R-J06: idade nos casos de fronteira da especificação."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=nascimento,
+            rating_fide=None,
+        )
+
+tests\dominio\test_jogador.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47D8530>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(2000, 2, 29)
+rating_fide = None
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+_________ test_idade_em_casos_de_fronteira[nascimento6-referencia6-0] _________
+
+nascimento = datetime.date(1998, 5, 17), referencia = datetime.date(1998, 5, 17)
+idade_esperada = 0
+
+    @pytest.mark.parametrize(
+        ("nascimento", "referencia", "idade_esperada"),
+        [
+            (date(1998, 5, 17), date(2027, 5, 17), 29),
+            (date(1998, 5, 17), date(2027, 5, 16), 28),
+            (date(2000, 2, 29), date(2027, 2, 28), 26),
+            (date(2000, 2, 29), date(2028, 2, 28), 27),
+            (date(2000, 2, 29), date(2027, 3, 1), 27),
+            (date(2000, 2, 29), date(2028, 2, 29), 28),
+            (date(1998, 5, 17), date(1998, 5, 17), 0),
+        ],
+    )
+    def test_idade_em_casos_de_fronteira(
+        nascimento: date,
+        referencia: date,
+        idade_esperada: int,
+    ) -> None:
+        """R-J03, R-J04 e R-J06: idade nos casos de fronteira da especificação."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=nascimento,
+            rating_fide=None,
+        )
+
+tests\dominio\test_jogador.py:80: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D47AA690>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(1998, 5, 17)
+rating_fide = None
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+______ test_idade_em_referencia_anterior_ao_nascimento_gera_value_error _______
+
+    def test_idade_em_referencia_anterior_ao_nascimento_gera_value_error() -> None:
+        """R-J05: referência anterior ao nascimento é rejeitada."""
+>       jogador = Jogador(
+            id=1,
+            nome="Ana Costa",
+            data_nascimento=date(1998, 5, 17),
+            rating_fide=None,
+        )
+
+tests\dominio\test_jogador.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.jogador.Jogador object at 0x000001A4D48384D0>, id = 1
+nome = 'Ana Costa', data_nascimento = datetime.date(1998, 5, 17)
+rating_fide = None
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_nascimento: date,
+        rating_fide: int | None,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\jogador.py:14: NotImplementedError
+__________________________ test_aceita_datas_iguais ___________________________
+
+    def test_aceita_datas_iguais() -> None:
+        """R-T01 e R-T02: um torneio de um dia tem início e fim iguais."""
+>       torneio_de_um_dia = Torneio(
+            id=10,
+            nome="Aberto Municipal",
+            data_inicio=date(2027, 7, 10),
+            data_fim=date(2027, 7, 10),
+        )
+
+tests\dominio\test_torneio.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D4877A70>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 10)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+________________ test_rejeita_data_fim_anterior_a_data_inicio _________________
+
+    def test_rejeita_data_fim_anterior_a_data_inicio() -> None:
+        """R-T02: data final anterior à inicial é inválida."""
+        with pytest.raises(ValueError):
+>           Torneio(
+                id=10,
+                nome="Aberto Municipal",
+                data_inicio=date(2027, 7, 12),
+                data_fim=date(2027, 7, 10),
+            )
+
+tests\dominio\test_torneio.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D4876720>, id = 10
+nome = 'Aberto Municipal', data_inicio = datetime.date(2027, 7, 12)
+data_fim = datetime.date(2027, 7, 10)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_________________ test_rejeita_nome_vazio_ou_so_com_espacos[] _________________
+
+nome = ''
+
+    @pytest.mark.parametrize("nome", ["", "   "])
+    def test_rejeita_nome_vazio_ou_so_com_espacos(nome: str) -> None:
+        """R-N01: nome vazio ou composto apenas por espaços é inválido."""
+        with pytest.raises(ValueError):
+>           Torneio(
+                id=10,
+                nome=nome,
+                data_inicio=date(2027, 7, 10),
+                data_fim=date(2027, 7, 12),
+            )
+
+tests\dominio\test_torneio.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D48743B0>, id = 10
+nome = '', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+_______________ test_rejeita_nome_vazio_ou_so_com_espacos[   ] ________________
+
+nome = '   '
+
+    @pytest.mark.parametrize("nome", ["", "   "])
+    def test_rejeita_nome_vazio_ou_so_com_espacos(nome: str) -> None:
+        """R-N01: nome vazio ou composto apenas por espaços é inválido."""
+        with pytest.raises(ValueError):
+>           Torneio(
+                id=10,
+                nome=nome,
+                data_inicio=date(2027, 7, 10),
+                data_fim=date(2027, 7, 12),
+            )
+
+tests\dominio\test_torneio.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <torneio.dominio.torneio.Torneio object at 0x000001A4D47D88F0>, id = 10
+nome = '   ', data_inicio = datetime.date(2027, 7, 10)
+data_fim = datetime.date(2027, 7, 12)
+
+    def __init__(
+        self,
+        id: int,
+        nome: str,
+        data_inicio: date,
+        data_fim: date,
+    ) -> None:
+>       raise NotImplementedError
+E       NotImplementedError
+
+src\torneio\dominio\torneio.py:19: NotImplementedError
+=========================== short test summary info ===========================
+FAILED tests/dominio/test_jogador.py::test_aceita_rating_fide_valido[0] - Not...
+FAILED tests/dominio/test_jogador.py::test_aceita_rating_fide_valido[None] - ...
+FAILED tests/dominio/test_jogador.py::test_aceita_rating_fide_valido[1850] - ...
+FAILED tests/dominio/test_jogador.py::test_rejeita_rating_fide_negativo - Not...
+FAILED tests/dominio/test_jogador.py::test_rejeita_nome_vazio_ou_so_com_espacos[]
+FAILED tests/dominio/test_jogador.py::test_rejeita_nome_vazio_ou_so_com_espacos[   ]
+FAILED tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento0-referencia0-29]
+FAILED tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento1-referencia1-28]
+FAILED tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento2-referencia2-26]
+FAILED tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento3-referencia3-27]
+FAILED tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento4-referencia4-27]
+FAILED tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento5-referencia5-28]
+FAILED tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento6-referencia6-0]
+FAILED tests/dominio/test_jogador.py::test_idade_em_referencia_anterior_ao_nascimento_gera_value_error
+FAILED tests/dominio/test_torneio.py::test_aceita_datas_iguais - NotImplement...
+FAILED tests/dominio/test_torneio.py::test_rejeita_data_fim_anterior_a_data_inicio
+FAILED tests/dominio/test_torneio.py::test_rejeita_nome_vazio_ou_so_com_espacos[]
+FAILED tests/dominio/test_torneio.py::test_rejeita_nome_vazio_ou_so_com_espacos[   ]
+ERROR tests/dominio/test_inscricao.py::test_cria_inscricao_com_id_e_referencias
+ERROR tests/dominio/test_jogador.py::test_jogador_guarda_dados_obrigatorios
+ERROR tests/dominio/test_partida.py::test_cria_partida_com_jogadores_distintos_inscritos
+ERROR tests/dominio/test_partida.py::test_rejeita_mesmo_jogador_nas_duas_cores
+ERROR tests/dominio/test_partida.py::test_rejeita_brancas_nao_inscritas - Not...
+ERROR tests/dominio/test_partida.py::test_rejeita_pretas_nao_inscritas - NotI...
+ERROR tests/dominio/test_partida.py::test_aceita_cada_resultado[Resultado.BRANCAS]
+ERROR tests/dominio/test_partida.py::test_aceita_cada_resultado[Resultado.PRETAS]
+ERROR tests/dominio/test_partida.py::test_aceita_cada_resultado[Resultado.EMPATE]
+ERROR tests/dominio/test_partida.py::test_aceita_lista_de_movimentos_vazia - ...
+ERROR tests/dominio/test_partida.py::test_rejeita_movimento_vazio - NotImplem...
+ERROR tests/dominio/test_partida.py::test_aceita_relogios_ambos_none - NotImp...
+ERROR tests/dominio/test_partida.py::test_aceita_relogios_com_valores_inteiros
+ERROR tests/dominio/test_partida.py::test_aceita_zero_segundos_nos_dois_relogios
+ERROR tests/dominio/test_partida.py::test_rejeita_relogios_com_apenas_um_valor_ausente[None-1]
+ERROR tests/dominio/test_partida.py::test_rejeita_relogios_com_apenas_um_valor_ausente[1-None]
+ERROR tests/dominio/test_partida.py::test_rejeita_relogios_negativos[-1-0] - ...
+ERROR tests/dominio/test_partida.py::test_rejeita_relogios_negativos[0--1] - ...
+ERROR tests/dominio/test_partida.py::test_rejeita_relogios_negativos[-1--1]
+ERROR tests/dominio/test_torneio.py::test_aceita_torneio_com_periodo_valido
+ERROR tests/dominio/test_torneio.py::test_esta_inscrito_retorna_verdadeiro_para_jogador_inscrito
+ERROR tests/dominio/test_torneio.py::test_esta_inscrito_retorna_falso_para_jogador_nao_inscrito
+ERROR tests/dominio/test_torneio.py::test_inscrever_rejeita_jogador_duplicado
+ERROR tests/dominio/test_torneio.py::test_inscrever_rejeita_inscricao_de_outro_torneio
+======================== 18 failed, 24 errors in 0.29s ========================

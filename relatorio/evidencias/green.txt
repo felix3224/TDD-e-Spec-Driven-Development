@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Wytalo\Desktop\Faculdade\5 semestre\ES\torneio\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Wytalo\Desktop\Faculdade\5 semestre\ES\torneio
+configfile: pyproject.toml
+collecting ... collected 42 items
+
+tests/dominio/test_inscricao.py::test_cria_inscricao_com_id_e_referencias PASSED [  2%]
+tests/dominio/test_jogador.py::test_jogador_guarda_dados_obrigatorios PASSED [  4%]
+tests/dominio/test_jogador.py::test_aceita_rating_fide_valido[0] PASSED  [  7%]
+tests/dominio/test_jogador.py::test_aceita_rating_fide_valido[None] PASSED [  9%]
+tests/dominio/test_jogador.py::test_aceita_rating_fide_valido[1850] PASSED [ 11%]
+tests/dominio/test_jogador.py::test_rejeita_rating_fide_negativo PASSED  [ 14%]
+tests/dominio/test_jogador.py::test_rejeita_nome_vazio_ou_so_com_espacos[] PASSED [ 16%]
+tests/dominio/test_jogador.py::test_rejeita_nome_vazio_ou_so_com_espacos[   ] PASSED [ 19%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento0-referencia0-29] PASSED [ 21%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento1-referencia1-28] PASSED [ 23%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento2-referencia2-26] PASSED [ 26%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento3-referencia3-27] PASSED [ 28%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento4-referencia4-27] PASSED [ 30%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento5-referencia5-28] PASSED [ 33%]
+tests/dominio/test_jogador.py::test_idade_em_casos_de_fronteira[nascimento6-referencia6-0] PASSED [ 35%]
+tests/dominio/test_jogador.py::test_idade_em_referencia_anterior_ao_nascimento_gera_value_error PASSED [ 38%]
+tests/dominio/test_partida.py::test_cria_partida_com_jogadores_distintos_inscritos PASSED [ 40%]
+tests/dominio/test_partida.py::test_rejeita_mesmo_jogador_nas_duas_cores PASSED [ 42%]
+tests/dominio/test_partida.py::test_rejeita_brancas_nao_inscritas PASSED [ 45%]
+tests/dominio/test_partida.py::test_rejeita_pretas_nao_inscritas PASSED  [ 47%]
+tests/dominio/test_partida.py::test_aceita_cada_resultado[Resultado.BRANCAS] PASSED [ 50%]
+tests/dominio/test_partida.py::test_aceita_cada_resultado[Resultado.PRETAS] PASSED [ 52%]
+tests/dominio/test_partida.py::test_aceita_cada_resultado[Resultado.EMPATE] PASSED [ 54%]
+tests/dominio/test_partida.py::test_aceita_lista_de_movimentos_vazia PASSED [ 57%]
+tests/dominio/test_partida.py::test_rejeita_movimento_vazio PASSED       [ 59%]
+tests/dominio/test_partida.py::test_aceita_relogios_ambos_none PASSED    [ 61%]
+tests/dominio/test_partida.py::test_aceita_relogios_com_valores_inteiros PASSED [ 64%]
+tests/dominio/test_partida.py::test_aceita_zero_segundos_nos_dois_relogios PASSED [ 66%]
+tests/dominio/test_partida.py::test_rejeita_relogios_com_apenas_um_valor_ausente[None-1] PASSED [ 69%]
+tests/dominio/test_partida.py::test_rejeita_relogios_com_apenas_um_valor_ausente[1-None] PASSED [ 71%]
+tests/dominio/test_partida.py::test_rejeita_relogios_negativos[-1-0] PASSED [ 73%]
+tests/dominio/test_partida.py::test_rejeita_relogios_negativos[0--1] PASSED [ 76%]
+tests/dominio/test_partida.py::test_rejeita_relogios_negativos[-1--1] PASSED [ 78%]
+tests/dominio/test_torneio.py::test_aceita_torneio_com_periodo_valido PASSED [ 80%]
+tests/dominio/test_torneio.py::test_aceita_datas_iguais PASSED           [ 83%]
+tests/dominio/test_torneio.py::test_rejeita_data_fim_anterior_a_data_inicio PASSED [ 85%]
+tests/dominio/test_torneio.py::test_rejeita_nome_vazio_ou_so_com_espacos[] PASSED [ 88%]
+tests/dominio/test_torneio.py::test_rejeita_nome_vazio_ou_so_com_espacos[   ] PASSED [ 90%]
+tests/dominio/test_torneio.py::test_esta_inscrito_retorna_verdadeiro_para_jogador_inscrito PASSED [ 92%]
+tests/dominio/test_torneio.py::test_esta_inscrito_retorna_falso_para_jogador_nao_inscrito PASSED [ 95%]
+tests/dominio/test_torneio.py::test_inscrever_rejeita_jogador_duplicado PASSED [ 97%]
+tests/dominio/test_torneio.py::test_inscrever_rejeita_inscricao_de_outro_torneio PASSED [100%]
+
+============================= 42 passed in 0.06s ==============================
