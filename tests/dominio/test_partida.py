@@ -313,3 +313,42 @@ def test_rejeita_relogios_negativos(
             relogio_brancas=relogio_brancas,
             relogio_pretas=relogio_pretas,
         )
+
+
+def test_rejeita_cores_com_objetos_jogador_diferentes_e_mesmo_id(
+    torneio_com_jogadores: Torneio,
+    jogadores: tuple[Jogador, Jogador],
+) -> None:
+    """R-P06 e convenção de igualdade por id: ids iguais não são lados distintos."""
+    brancas = jogadores[0]
+    pretas = Jogador(
+        id=brancas.id,
+        nome="Maria Alves",
+        data_nascimento=date(1980, 2, 3),
+        rating_fide=None,
+    )
+
+    with pytest.raises(ValueError):
+        Partida(
+            id=501,
+            torneio=torneio_com_jogadores,
+            brancas=brancas,
+            pretas=pretas,
+            resultado=Resultado.EMPATE,
+            movimentos=[],
+            relogio_brancas=None,
+            relogio_pretas=None,
+        )
+
+
+def test_partida_valida_guarda_campos_do_registro(
+    partida_valida: Partida,
+    torneio_com_jogadores: Torneio,
+) -> None:
+    """R-P01, R-P03, R-P04 e R-P05: a partida guarda os dados especificados."""
+    assert partida_valida.id == 501
+    assert partida_valida.torneio is torneio_com_jogadores
+    assert partida_valida.movimentos == ["e4", "e5"]
+    assert partida_valida.resultado is Resultado.BRANCAS
+    assert partida_valida.relogio_brancas == 754
+    assert partida_valida.relogio_pretas == 630
