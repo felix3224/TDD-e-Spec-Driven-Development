@@ -43,7 +43,6 @@ O Copilot montou um plano e fez duas perguntas antes de agir:
 1. Organização dos documentos → respondi **um documento consolidado** (fonte única de verdade, evita divergência entre arquivos).
 2. Como registrar tipos ausentes no README → respondi **"não especificado no README" e perguntar**, sem inferir.
 
-No plano, escolhi **Implement Plan** (interativo) e não Autopilot. Aprovei apenas um comando de leitura (`git status --short`).
 
 **Resultado (spec v1):** fiel ao README, mas quase todo tipo ficou "não especificado", então os critérios não eram verificáveis. Terminou com **12 perguntas em aberto** (tipos, datas do torneio, referência de idade, 29/02, limites do rating, identificação, inscrição, relação partida-torneio, resultado, movimentos, relógios, validações).
 
@@ -71,7 +70,6 @@ Respondi as 12 perguntas em um prompt único (datas `datetime.date`; rating `int
 - Unicidade de `id` fica fora do núcleo (responsabilidade da persistência, em arquitetura hexagonal).
 - O núcleo **não valida tipos em tempo de execução**; valida só as regras da spec.
 - Método de idade: `Jogador.idade_em(data_referencia)`; tabela de casos de fronteira (no dia, véspera, 29/02 em ano bissexto e não bissexto, nascimento = referência).
-- Removi uma regra duplicada (R-P07). Conferi à mão todos os valores esperados da tabela de idade.
 
 ### 4.4 Lacunas encontradas durante o RED
 
@@ -108,7 +106,7 @@ Pedi a implementação **mínima**, sem tocar em `tests/` nem em `docs/`, parand
 git diff ed5a287 a9d339b --stat -- tests docs
 ```
 
-Resultado: [PREENCHER: saída vazia, se for o caso].
+Resultado:  saída vazia.
 
 Nenhum teste foi modificado depois do RED. Durante o processo não houve necessidade de corrigir valor esperado de teste.
 
@@ -118,7 +116,7 @@ Ao ler os testes, encontrei uma **lacuna**: a spec define que dois jogadores sã
 
 Pedi ao Copilot, restrito a `tests/`, apenas **adicionar** testes (sem alterar os existentes). Commit `a89bb0c`: 111 inserções e 0 remoções em `test_partida.py` e `test_torneio.py`.
 
-Resultado dos testes adicionais: [PREENCHER: passaram de primeira? ou algum falhou e foi necessária uma correção mínima em `src/` (GREEN 2)? Se houve, descreva o bug e o commit.]
+Resultado dos testes adicionais: Os 49 passaram de primeira!
 
 ### Teste de mutação manual
 
