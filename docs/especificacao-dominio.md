@@ -7,6 +7,8 @@ Este documento consolida as decisões da etapa de especificação. Os tipos e re
 - **R-ID01 — Identificação:** cada entidade exige apenas um `id` inteiro (`int`); garantir unicidade é responsabilidade da persistência e está fora do escopo do núcleo e dos testes atuais.
 - **R-N01 — Nome:** rejeitar nomes que sejam string vazia (`""`) ou contenham somente espaços.
 - **R-TYPE01 — Validação de tipos:** o núcleo não valida tipos em tempo de execução; valida apenas as regras listadas nesta especificação.
+- Toda violação de uma regra desta especificação gera `ValueError`.
+- Dois Jogadores são o mesmo jogador se tiverem o mesmo `id`. Essa igualdade vale para duplicidade de inscrição, `esta_inscrito` e para Brancas e Pretas serem diferentes.
 
 ## Jogador
 
@@ -72,7 +74,7 @@ Jogador `id=1`, nome “Ana Costa”, nascida em 17/05/1998, rating FIDE `1850`.
 ### Relacionamentos
 
 - Um Torneio pode ter Inscrições de jogadores.
-- O Torneio guarda as inscrições e oferece as operações `inscrever` e `esta_inscrito`. `inscrever` recebe uma `Inscricao(id, jogador, torneio)` já criada, com o ID fornecido por quem chama, e rejeita duplicata do mesmo jogador.
+- O Torneio guarda as inscrições e oferece as operações `inscrever` e `esta_inscrito`. `inscrever` recebe uma `Inscricao(id, jogador, torneio)` já criada, com o ID fornecido por quem chama, rejeita duplicata do mesmo jogador e gera `ValueError` se `inscricao.torneio` não for o próprio Torneio.
 - Uma Partida pertence a um Torneio.
 - A data de início do torneio é a referência para calcular a idade dos jogadores.
 
@@ -93,7 +95,7 @@ Torneio `id=10`, nome “Aberto Municipal”, de 10/07/2027 a 12/07/2027, inclui
 - O período de um torneio de um único dia é válido quando início e fim são iguais.
 - Uma data final anterior à data inicial é rejeitada.
 - O cálculo da idade no torneio usa `jogador.idade_em(torneio.data_inicio)`.
-- O Torneio guarda suas inscrições; `inscrever` recebe uma `Inscricao` já criada, rejeita duplicata com `ValueError` e `esta_inscrito` permite verificar a inscrição de um jogador.
+- O Torneio guarda suas inscrições; `inscrever` recebe uma `Inscricao` já criada, rejeita duplicata ou uma inscrição vinculada a outro Torneio com `ValueError`, e `esta_inscrito` permite verificar a inscrição de um jogador.
 
 ## Inscrição
 
@@ -153,7 +155,7 @@ Quem chama cria a Inscrição `id=100`, associando a Jogadora `id=1` ao Torneio 
 - **R-P03 — Resultado:** `BRANCAS` representa `1-0`, `PRETAS` representa `0-1` e `EMPATE` representa `1/2-1/2`.
 - **R-P04 — Movimentos:** movimentos são uma lista de strings; cada item deve ser não vazio, mas a especificação não exige validação do formato SAN. A lista pode ser vazia, por exemplo, em uma vitória por W.O.
 - **R-P05 — Relógios:** `relogio_brancas` e `relogio_pretas` devem ser ambos `None` ou ambos inteiros não negativos, em segundos.
-- **R-P06 — Participantes distintos:** Brancas e Pretas devem ser jogadores diferentes.
+- **R-P06 — Participantes distintos:** Brancas e Pretas devem ter `id` diferentes.
 
 ### Exemplo
 
@@ -161,7 +163,7 @@ Partida `id=501` do Torneio `id=10`, com Ana (`id=1`) de Brancas e Bruno (`id=2`
 
 ### Critérios de aceitação
 
-- Uma partida não pode ser registrada com menos ou mais de dois participantes.
+- A quantidade de participantes é garantida pela estrutura (campos Brancas e Pretas obrigatórios); não requer teste.
 - Cada participante ocupa exatamente um dos papéis: Brancas ou Pretas; devem ser jogadores diferentes e ambos inscritos no torneio da partida.
 - Os três valores de resultado correspondem aos placares especificados.
 - Uma lista de movimentos vazia é aceita; cada item de uma lista não vazia é uma string não vazia. Não é exigida validação de SAN.
